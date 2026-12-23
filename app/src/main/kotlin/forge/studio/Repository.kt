@@ -345,4 +345,22 @@ class Repository(private val context: Context) {
         val missing = profile.assetIds.size - assets.size
         return "Added $added, skipped ${assets.size - added}" + if (missing > 0) ", $missing deleted from library" else ""
     }
+
+    suspend fun packFromBlocks(name: String, blocks: Map<Target, Pixels>): Long {
+        require(blocks.isNotEmpty()) { "Add at least one block first" }
+        val project = createProject(name, "Made from a screenshot (approximate textures)", "1.26.0")
+        for ((block, pixels) in blocks) {
+            val temp = File.createTempFile("block", ".png", context.cacheDir)
+            try {
+                temp.outputStream().use { Bitmaps.write(pixels, Bitmap.CompressFormat.PNG, it) }
+                val file = block.path.substringAfterLast('/')
+                val id = store(temp, file, block.path, "Screenshot extraction", "")
+                addToProject(project, Asset(id = id, name = "", category = "", stored = "", size = 0, source = ""),
+                    block.path, Conflict.REPLACE)
+            } finally {
+                temp.delete()
+            }
+        }
+        return project
+    }
 }

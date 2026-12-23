@@ -55,7 +55,7 @@ fun App(model: ForgeViewModel) {
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             if (openProject == 0L) NavigationBar {
-                listOf("Home" to "▦", "Library" to "◈", "Sky" to "◐", "Reference" to "◎").forEachIndexed { i, (label, icon) ->
+                listOf("Home" to "▦", "Shot" to "✦", "Library" to "◈", "Sky" to "◐", "Reference" to "◎").forEachIndexed { i, (label, icon) ->
                     NavigationBarItem(selected = tab == i, onClick = { tab = i }, icon = { Text(icon) }, label = { Text(label) })
                 }
             }
@@ -75,8 +75,9 @@ fun App(model: ForgeViewModel) {
                     when {
                         project != 0L -> ProjectScreen(model, project) { openProject = 0L }
                         page == 0 -> Dashboard(model) { openProject = it }
-                        page == 1 -> LibraryScreen(model)
-                        page == 2 -> SkyScreen(model)
+                        page == 1 -> ShotScreen(model) { openProject = it }
+                        page == 2 -> LibraryScreen(model)
+                        page == 3 -> SkyScreen(model)
                         else -> ReferenceScreen(model)
                     }
                 }

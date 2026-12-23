@@ -13,6 +13,11 @@ Open the Actions tab, pick the newest successful "Build APK" run, download the
 Each CI build is signed with a new debug key, so Android may require uninstalling the old
 version first, which deletes its projects. Use Backup ZIP beforehand.
 
+## Screenshot to Pack
+Shot tab: choose a screenshot, drag the four dots onto a block face, pick the block, Add,
+then Make my pack. Textures are 16x16 approximations: game lighting and compression stay in
+them, and you mark the blocks yourself (no automatic recognition).
+
 ## Build on a computer
 Open the folder in Android Studio (JDK 17, Android SDK 35), or run
 `./gradlew :core:test :app:assembleDebug`.
