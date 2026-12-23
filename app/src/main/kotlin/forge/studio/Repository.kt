@@ -346,7 +346,7 @@ class Repository(private val context: Context) {
         return "Added $added, skipped ${assets.size - added}" + if (missing > 0) ", $missing deleted from library" else ""
     }
 
-    suspend fun packFromBlocks(name: String, blocks: Map<Target, Pixels>): Long {
+    suspend fun packFromBlocks(name: String, blocks: Map<BlockTarget, Pixels>): Long {
         require(blocks.isNotEmpty()) { "Add at least one block first" }
         val project = createProject(name, "Made from a screenshot (approximate textures)", "1.26.0")
         for ((block, pixels) in blocks) {

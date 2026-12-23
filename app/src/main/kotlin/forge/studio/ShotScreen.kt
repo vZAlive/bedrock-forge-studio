@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import forge.core.Extract
 import forge.core.Pixels
-import forge.core.Target
+import forge.core.BlockTarget
 
 /** Corners as fractions of the screenshot: TL, TR, BR, BL. */
 private val START = listOf(Offset(0.4f, 0.4f), Offset(0.6f, 0.4f), Offset(0.6f, 0.6f), Offset(0.4f, 0.6f))
@@ -34,7 +34,7 @@ fun ShotScreen(model: ForgeViewModel, onOpenProject: (Long) -> Unit) {
     var view by remember { mutableStateOf(IntSize.Zero) }
     var target by remember { mutableStateOf(Extract.TARGETS.first()) }
     var brightness by remember { mutableFloatStateOf(1f) }
-    var picked by remember { mutableStateOf(mapOf<Target, Pixels>()) }
+    var picked by remember { mutableStateOf(mapOf<BlockTarget, Pixels>()) }
     var choosing by remember { mutableStateOf(false) }
     var naming by remember { mutableStateOf(false) }
 

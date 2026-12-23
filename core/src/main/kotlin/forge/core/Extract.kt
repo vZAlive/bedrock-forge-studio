@@ -1,7 +1,7 @@
 package forge.core
 
 /** A vanilla texture that can be replaced. Names checked against Mojang/bedrock-samples. */
-data class Target(val label: String, val file: String) {
+data class BlockTarget(val label: String, val file: String) {
     val path get() = "textures/blocks/$file.png"
 }
 
@@ -17,7 +17,7 @@ object Extract {
         "Emerald block" to "emerald_block", "Glowstone" to "glowstone", "Bookshelf" to "bookshelf",
         "Crafting table front" to "crafting_table_front", "Crafting table top" to "crafting_table_top",
         "TNT side" to "tnt_side"
-    ).map { Target(it.first, it.second) }
+    ).map { BlockTarget(it.first, it.second) }
 
     /**
      * Straightens a four-sided area of [source] into a [size] square.
