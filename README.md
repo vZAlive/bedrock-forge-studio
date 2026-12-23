@@ -4,20 +4,14 @@ Android app for building Minecraft Bedrock resource packs from your own assets.
 No permissions, no account, no network.
 
 ## Build status
-- `:core` (pack engine): compiled, 19 unit tests passed (Kotlin 2.0.21, JUnit 4).
-- `:app` (Android UI, Room, file access): **never compiled or run.** The machine it was
-  written on could not reach Google's Android repository. Expect possible compile errors
-  on the first build.
-- No APK is included.
+GitHub Actions compiles the app and passes the `:core` unit tests.
+The app has not yet been run or tested on a device, and the Android layer has no tests.
 
-## Build the APK from a phone (GitHub Actions)
-1. Create a repository on github.com.
-2. Upload `BedrockForgeStudio.zip` as a single file to its root.
-3. Add file > Create new file, name it `.github/workflows/build.yml`, and paste in the
-   contents of that file from the ZIP. Commit.
-4. Open the Actions tab, wait for "Build APK", then download the
-   `BedrockForgeStudio-debug` artifact and unzip it.
-If the build fails, copy the first lines starting with `e:` from the log.
+## Get the APK from a phone
+Open the Actions tab, pick the newest successful "Build APK" run, download the
+`BedrockForgeStudio-debug` artifact and unzip it.
+Each CI build is signed with a new debug key, so Android may require uninstalling the old
+version first, which deletes its projects. Use Backup ZIP beforehand.
 
 ## Build on a computer
 Open the folder in Android Studio (JDK 17, Android SDK 35), or run
