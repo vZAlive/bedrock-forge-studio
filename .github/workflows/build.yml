@@ -8,7 +8,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew :core:test :app:assembleDebug --stacktrace
+      - run: chmod +x gradlew && ./gradlew :engine:test :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: BedrockForgeStudio-debug
