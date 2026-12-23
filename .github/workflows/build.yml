@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: debug-keystore-v1 }
       - run: chmod +x gradlew && ./gradlew :engine:test :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:

@@ -30,6 +30,11 @@ Built with **Kotlin + Jetpack Compose + Material 3 + Coroutines**, with a pure-J
 
 ---
 
+## Screenshot to Pack
+Shot tab: choose a screenshot, drag four dots around a block face or item, name it, Add,
+then Make my pack. Textures are approximations (game lighting stays in them). Nothing is
+recognised automatically.
+
 ## Architecture (modular)
 
 | Module / Package | Responsibility |

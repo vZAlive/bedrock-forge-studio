@@ -60,6 +60,7 @@ import com.bedrockforge.studio.ui.settings.SettingsScreen
 import com.bedrockforge.studio.ui.studios.BlockStudioScreen
 import com.bedrockforge.studio.ui.studios.ItemStudioScreen
 import com.bedrockforge.studio.ui.studios.ReferenceStudioScreen
+import com.bedrockforge.studio.ui.studios.ShotScreen
 import com.bedrockforge.studio.ui.studios.SkyStudioScreen
 import com.bedrockforge.studio.ui.studios.SoundStudioScreen
 import com.bedrockforge.studio.ui.studios.TextureEditorScreen
@@ -127,12 +128,13 @@ class MainActivity : ComponentActivity() {
                                 Screen.ReferenceStudio -> ReferenceStudioScreen(vm, navigator, picker)
                                 is Screen.Validation -> ValidationScreen(vm, navigator, screen.projectId)
                                 Screen.Settings -> SettingsScreen(vm, navigator)
+                                Screen.Shot -> ShotScreen(vm, navigator, picker)
                             }
                         }
 
                         val showBar = navigator.current in setOf(
                             Screen.Dashboard, Screen.Projects, Screen.AssetLibrary,
-                            Screen.ReferenceStudio, Screen.Settings
+                            Screen.ReferenceStudio, Screen.Settings, Screen.Shot
                         )
                         AnimatedVisibility(
                             visible = showBar,
@@ -174,7 +176,7 @@ private val BOTTOM_ITEMS = listOf(
     Triple(Screen.Dashboard, Icons.Default.Home, "Home"),
     Triple(Screen.Projects, Icons.Default.FolderOpen, "Projects"),
     Triple(Screen.AssetLibrary, Icons.Default.Layers, "Library"),
-    Triple(Screen.ReferenceStudio, Icons.Default.AutoAwesome, "AI Studio"),
+    Triple(Screen.Shot, Icons.Default.AutoAwesome, "Shot"),
     Triple(Screen.Settings, Icons.Default.Settings, "Settings")
 )
 

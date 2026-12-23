@@ -17,6 +17,7 @@ sealed class Screen(val route: String) {
     data object ReferenceStudio : Screen("reference")
     data class Validation(val projectId: String) : Screen("validation/$projectId")
     data object Settings : Screen("settings")
+    data object Shot : Screen("shot")
 }
 
 class AppNavigator {

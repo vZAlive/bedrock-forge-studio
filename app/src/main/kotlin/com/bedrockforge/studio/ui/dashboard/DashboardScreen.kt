@@ -43,6 +43,9 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.ViewInAr
 import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -85,15 +88,22 @@ import com.bedrockforge.studio.ui.theme.springPress
 import kotlinx.coroutines.delay
 import java.io.File
 
+/** Lives as long as the process, so returning to Home does not replay the splash. */
+private var splashShown = false
+
 @Composable
 fun DashboardScreen(vm: ForgeViewModel, navigator: AppNavigator) {
-    var splash by remember { mutableStateOf(true) }
+    var splash by remember { mutableStateOf(!splashShown) }
     var showCreate by remember { mutableStateOf(false) }
     var pendingStudio by remember { mutableStateOf<((String) -> Screen)?>(null) }
+    var chooseFor by remember { mutableStateOf<((String) -> Screen)?>(null) }
 
     LaunchedEffect(Unit) {
-        delay(if (vm.settings.value.reducedMotion) 200 else 950)
-        splash = false
+        if (splash) {
+            delay(if (vm.settings.value.reducedMotion) 200 else 950)
+            splashShown = true
+            splash = false
+        }
     }
 
     AnimatedVisibility(
@@ -142,6 +152,15 @@ fun DashboardScreen(vm: ForgeViewModel, navigator: AppNavigator) {
                     onCreate = { showCreate = true },
                     onOpen = { navigator.push(Screen.Projects) }
                 )
+            }
+
+            item {
+                ForgeCard(onClick = { navigator.push(Screen.Shot) }, accent = true) {
+                    Column {
+                        Text("Screenshot to Pack", color = ForgeColors.Text, fontWeight = FontWeight.Black, fontSize = 18.sp)
+                        Text("Pick blocks, swords and items out of a picture", color = ForgeColors.Muted, fontSize = 12.sp)
+                    }
+                }
             }
 
             item {
@@ -208,8 +227,10 @@ fun DashboardScreen(vm: ForgeViewModel, navigator: AppNavigator) {
                                 Box(Modifier.weight(1f)) {
                                     StudioCard(tile) {
                                         if (tile.target != null) {
-                                            if (vm.projects.value.isNotEmpty()) {
+                                            if (vm.projects.value.size == 1) {
                                                 navigator.push(tile.target(vm.projects.value.first().id))
+                                            } else if (vm.projects.value.size > 1) {
+                                                chooseFor = tile.target
                                             } else {
                                                 pendingStudio = tile.target
                                                 showCreate = true
@@ -239,6 +260,22 @@ fun DashboardScreen(vm: ForgeViewModel, navigator: AppNavigator) {
                 }
             }
         }
+    }
+
+    chooseFor?.let { target ->
+        AlertDialog(
+            onDismissRequest = { chooseFor = null },
+            title = { Text("Which project?") },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    vm.projects.value.forEach { project ->
+                        TextButton(onClick = { chooseFor = null; navigator.push(target(project.id)) },
+                            modifier = Modifier.fillMaxWidth()) { Text(project.displayName) }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { chooseFor = null }) { Text("Cancel") } }
+        )
     }
 
     if (showCreate) {
